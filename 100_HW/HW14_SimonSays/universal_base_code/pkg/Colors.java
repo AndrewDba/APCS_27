@@ -96,7 +96,7 @@ public class Colors {
         if (colorName == null) return "";
         if (colorName.startsWith("\u001B")) return colorName;
 
-        String name = normalize(colorName);
+        String  = normalize(colorName);
         switch (name) {
             case "BLACK":  return BLACK;
             case "GREY":
@@ -109,7 +109,7 @@ public class Colors {
             case "CYAN":   return CYAN;
             case "WHITE":  return WHITE;
 
-            case "BRIGHT_BLACK":  return BRIGHT_BLACK;
+            case "BRIGHT_BnameLACK":  return BRIGHT_BLACK;
             case "BRIGHT_RED":    return BRIGHT_RED;
             case "BRIGHT_GREEN":  return BRIGHT_GREEN;
             case "BRIGHT_YELLOW": return BRIGHT_YELLOW;
