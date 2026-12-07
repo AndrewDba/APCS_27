@@ -31,9 +31,43 @@ class starter {
 			String choice = sc.nextLine();
 			System.out.println();
 
-			// Your code goes here.
 
-			System.out.println("----------");
+			
+
+			if(choice.equals("file")){
+				System.out.println(textFile);
+			}else if (choice.equals("print")){
+				System.out.println("----------------------Printing Forward-----------------");
+				printsArray(arr);
+				System.out.println("----------------------------------------------");
+			}else if(choice.equals("printBack")){
+				System.out.println("-----------------------Printing Backward--------------------");
+				printsArrayBack(arr);
+				System.out.println("---------------------------------------------------");
+			}else if(choice.equals("printNum")){
+				System.out.println("How many words of the text would you like to print?");
+				int num = sc.nextInt();
+				sc.nextLine();
+				System.out.println("-------------------------------------------");
+				printsNumber(arr, num);
+				System.out.println("------------------------------------------------");
+			}else if(choice.equals("change")){
+				System.out.println("What is the file name of the text? (Ex: joe.txt)");
+				textFile = sc.nextLine();
+				arr = fillArray(textFile);
+			}else if(choice.equals("check")){
+				System.out.println("What word.phrase would you like to check?");
+				String wordToCheck = sc.nextLine();
+				int count = checksArray(arr, wordToCheck);
+				System.out.println("There are " + count + " many " + wordToCheck + " in " + textFile + ".");
+				System.out.println("--------------------------------------------");
+			}else if(choice.equals("common")){
+				String commonWord = mostCommon(arr);
+				System.out.println("The most common word in the text is: " + commonWord);
+				System.out.println("-----------------------------------------------------------");
+			}
+
+			
 		}
 	}
 
@@ -42,6 +76,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
+		for(int i = 0; i < arr.length; i++){
+			System.out.println(arr[i]);
+		}
 
 	}
 
@@ -50,8 +87,10 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i = 0; i < arr.length; i++){
+			System.out.println(arr[arr.length - 1 - i]);
 	}
+}
 
 
 	/* ---------------------------------------------------------------------------------------
@@ -60,7 +99,14 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if(num > arr.length){
+			System.out.println("Too large of a number. Pleease try again.");
+			return;
+		}
+		
+		for(int i = 0; i < num; i++){
+			System.out.println(arr[i]);
+		}
 	}
 
 
@@ -70,8 +116,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int count = 0;
+		for(int i = 0;i < arr.length; i++){
+			if(arr[i].equals(check)){
+				count++;
+			}
+		}
+		return count;
 	}
 
 
@@ -82,9 +133,29 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
+		if(arr.length == 0){
+			return "";
+		}
+		String mostFrequent = arr[0];
+		int maxCount = 0;
 
-		return "";	// Dummy value, delete when needed.
+		for(int i = 0; i < arr.length;  i ++){
+			int currentCount = 0;
+			for(int j = 0; j < arr.length; j++){
+				if(arr[j].equals(arr[i])){
+				currentCount++;
+			}
+		}
+		
+		
+		if (currentCount > maxCount){
+			maxCount = currentCount;
+			mostFrequent = arr[i];
+		}
+		
 	}
+	return mostFrequent;
+}
 
 
 
