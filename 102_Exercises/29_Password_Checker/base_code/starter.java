@@ -29,7 +29,37 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+        int strength1 = 0;
+        for(i = 0; i < passwords.length; i++){
+            if(passwords[i].length() >= 8){
+                strength1++;
+            }
+        }
+            System.out.println("There are " + strength1 + " passowrd of strength 1 with 8 or more characters");
+            int strength2 = 0;
+            for(i = 0; i < passwords.length; i++){
+                String egg = passwords[i];
+                if((egg.contains("!")) || (egg.contains("@")) || (egg.contains("#")) || (egg.contains("$")) || (egg.contains("%")) || (egg.contains("^")) || (egg.contains("&")) || (egg.contains("*"))){
+                    strength2++;
+                }
+            }System.out.println("There are " + strength2 + " passwords of strength 2 with a special symbol");
 
-		
+            int strenght3 = 0;
+            for(i = 0; i < passwords.length; i++){
+                String potato = passwords[i];
+                if(potato.length() >= 8 && (potato.contains("!") || potato.contains("@") || potato.contains("#") || potato.contains("$") || potato.contains("%") || potato.contains("^") || potato.contains("&") || potato.contains("*"))){
+                    strenght3++;
+                }
+
+                    
+            }System.out.println("There are " + strenght3 + " passwords of strength 3 with both strength 1 and 2");
+
+            int noStrenght = 0;
+            for(i = 0; i < passwords.length; i++){
+                String chicken = passwords[i];
+                if(chicken.length() < 8 && (!chicken.contains("!") || !chicken.contains("@") || !chicken.contains("#") || !chicken.contains("$") || !chicken.contains("%") || !chicken.contains("^") || !chicken.contains("&") || !chicken.contains("*"))){
+                    noStrenght++;
+                }
+            }System.out.println("There are " + noStrenght + " with no strength");
 	}
 }
